@@ -1,0 +1,50 @@
+name: Commit messages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  commit-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate pushed commit messages
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            range="$AFTER"
+          else
+            if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              git fetch --no-tags origin "$BEFORE"
+            fi
+            range="$BEFORE..$AFTER"
+          fi
+          git rev-list "$range" | while read -r commit; do
+            echo "Checking commit $commit"
+            if [[ -z "$(git show -s --format=%P "$commit")" ]] &&
+              [[ "$(git show -s --format=%s "$commit")" == "Initial commit" ]]; then
+              continue
+            fi
+            git show -s --format=%B "$commit" | npx --no-install commitlint
+          done

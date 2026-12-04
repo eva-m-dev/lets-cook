@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#e9f1e4"/>
+  <circle cx="400" cy="220" r="115" fill="#d2e3cc"/>
+  <path d="M321 213h158c-5 60-34 91-79 91s-74-31-79-91Z" fill="#6c956d"/>
+  <path d="M343 198c0-25 21-45 47-45 9-22 44-22 53 0 26 0 47 20 47 45" fill="none" stroke="#6c956d" stroke-width="12" stroke-linecap="round"/>
+  <text x="400" y="376" text-anchor="middle" fill="#416d48" font-family="sans-serif" font-size="26">AI-generated recipe</text>
+</svg>
